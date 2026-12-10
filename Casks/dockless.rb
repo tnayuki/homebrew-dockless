@@ -9,8 +9,8 @@
 #
 #   brew install --cask tnayuki/dockless/dockless
 cask "dockless" do
-  version "0.2.3"
-  sha256 "389c09b1a8c1cd3837c6b7e6702af3558655ff27169a661f36f65362908a6b22"
+  version "0.2.4"
+  sha256 "cf27604632e02ff63d6a4e4cf91b74f2d6a36bb80d371b4ed37f0aa97d6aff1b"
 
   url "https://github.com/tnayuki/dockless/releases/download/v#{version}/dockless.zip"
   name "dockless"
