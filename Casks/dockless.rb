@@ -30,10 +30,17 @@ cask "dockless" do
 
   binary "dockless"
 
-  # dockless is ad-hoc signed (with the hypervisor entitlement, no Developer ID); strip the quarantine
-  # so Gatekeeper does not refuse it.
+  # dockless and the GPU libraries beside it are ad-hoc signed (dockless with the hypervisor
+  # entitlement, no Developer ID); strip the quarantine so Gatekeeper does not refuse them. A
+  # quarantined library is refused when dockless loads it for --gpus, with a dialog offering to
+  # move it to the Trash.
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-d", "com.apple.quarantine", "{{staged_path}}/dockless"]
+    run "/usr/bin/xattr", args: [
+      "-d", "com.apple.quarantine",
+      "{{staged_path}}/dockless",
+      "{{staged_path}}/libgfxstream_backend.dylib",
+      "{{staged_path}}/libvulkan_kosmickrisp.dylib",
+    ]
   end
 
   # The launch agent is left alone by a plain uninstall: an upgrade is an uninstall and an install,
